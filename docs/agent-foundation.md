@@ -62,7 +62,7 @@ Use only in server-only modules. Before every privileged operation, verify the c
 
 The migration is versioned at:
 
-`supabase/migrations/20261209170000_nobilent_agent_foundation.sql`
+`supabase/migrations/20261209191713_nobilent_agent_foundation_schema.sql`
 
 After Supabase connectivity is restored:
 
