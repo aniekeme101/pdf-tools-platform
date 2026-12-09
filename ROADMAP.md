@@ -188,3 +188,27 @@ This roadmap is expected to evolve. Suggestions are welcome, especially when the
 4. A practical way to test whether the work is complete.
 
 Thank you for helping make the project more useful, reliable, accessible, and sustainable.
+
+
+## 9. Agentic document intelligence
+
+**Status: Foundation migration committed; Supabase deployment and verification pending**
+
+The intended direction is a hybrid platform: retain the individual PDF utilities while adding an AI document assistant that can plan and coordinate approved multi-step workflows.
+
+- [x] Define the initial agent foundation architecture and security model.
+- [x] Add a versioned database migration for guest sessions, conversations, messages, document assets, tasks, task steps, and tool-run records.
+- [x] Add initial RLS ownership policies and a private document Storage bucket.
+- [x] Add a server-only atomic guest request quota function.
+- [x] Document the foundation and its verification checklist.
+- [ ] Apply the migration to Supabase and verify all tables, policies, function grants, and bucket settings.
+- [ ] Implement secure limited guest sessions and authenticated document upload endpoints.
+- [ ] Implement document inspection and text extraction.
+- [ ] Select and integrate a cost-effective AI provider behind a server-side provider abstraction.
+- [ ] Implement structured task planning, user approval, tool allowlisting, and task-state transitions.
+- [ ] Connect existing PDF processing tools through validated server-side adapters.
+- [ ] Add output validation, bounded retries, idempotency, cancellation, and cleanup.
+- [ ] Build the AI Document Assistant interface.
+- [ ] Add document summarization, question-answering, comparison, and reusable workflows.
+
+The agent foundation is additive and must not change existing donor, donation, sponsor, sponsorship, payment, recognition, or administrator data structures. Guest access remains disabled until the server-side session, quota, abuse protection, and cleanup flows are implemented and tested.
