@@ -253,3 +253,34 @@ create policy "agent_documents_delete_own"
     bucket_id = 'agent-documents'
     and (storage.foldername(name))[1] = (select auth.uid()::text)
   );
+
+
+-- Guest requests are consumed atomically by trusted server code only.
+-- The browser receives an opaque random token; only its SHA-256 hash is stored.
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+grant usage on schema private to service_role;
+
+create or replace function private.consume_agent_guest_request(p_token_hash text)
+returns table (
+  guest_session_id uuid,
+  expires_at timestamptz,
+  requests_remaining integer
+)
+language sql
+security invoker
+set search_path = ''
+as $$
+  update public.agent_guest_sessions s
+  set request_count = s.request_count + 1,
+      last_seen_at = pg_catalog.now()
+  where s.token_hash = p_token_hash
+    and s.revoked_at is null
+    and s.expires_at > pg_catalog.now()
+    and s.request_count < s.max_requests
+  returning s.id, s.expires_at, (s.max_requests - s.request_count);
+$$;
+
+revoke all on function private.consume_agent_guest_request(text) from public, anon, authenticated;
+grant execute on function private.consume_agent_guest_request(text) to service_role;
+grant select, update on public.agent_guest_sessions to service_role;
