@@ -1,5 +1,7 @@
 # Nobilent Agent Foundation
 
+> Related engineering documentation: [Documentation index](./README.md) · [Full architecture and diagrams](./architecture/agentic-document-intelligence.md) · [Security threat model](./security/agent-data-security.md)
+
 ## Scope
 
 This module adds the secure foundation for document-agent conversations, document assets, tasks, task steps, tool-run audit records, and limited guest sessions.
